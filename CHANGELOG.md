@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com), and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [3.0.3] - 2026-11-30
+
+### Fixed
+
+- **Thresholds Description**: Clarified in the script and README that a threshold is the number at which the run is blocked (count `>=` threshold), consistent with HelloID Provisioning. The behavior is unchanged.
+
 ## [3.0.2] - 2026-08-11
 
 ### Fixed
