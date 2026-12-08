@@ -1,7 +1,7 @@
 #####################################################
 # HelloID-SA-Sync-EXO-SharedMailboxes-To-Products
 #
-# Version: 3.0.3
+# Version: 3.0.4
 #####################################################
 $VerbosePreference = "SilentlyContinue"
 $informationPreference = "Continue"
@@ -158,7 +158,7 @@ function New-HelloIDProductConfiguration {
         # Source Identifier - Unique identifier for products managed by this sync
         # This is typically the same as the Code to create unique identifiers per source object
         # Uses direct PowerShell syntax with variables and source object properties
-        # Result: "EXOSHRDMBX-12345678-1234-1234-1234-123456789012"
+        # Result: "SHRDMBX-12345678-1234-1234-1234-123456789012"
         SourceIdentifier           = "$ProductIdentifierPrefix-$($SourceObject.$SourceObjectUniqueProperty)"
 
         # Product Code - The unique identifier for each product in HelloID
@@ -169,7 +169,7 @@ function New-HelloIDProductConfiguration {
         # - All characters are automatically converted to UPPERCASE by HelloID
         # - The $ProductIdentifierPrefix is used in action scripts to extract the source object identifier
         # - Action scripts use: [Guid]::New(($product.code.replace("$ProductIdentifierPrefix","")))
-        # Result after processing: "EXOSHRDMBX12345678123412341234123456789012"
+        # Result after processing: "SHRDMBX12345678123412341234123456789012"
         Code                       = "$ProductIdentifierPrefix-$($SourceObject.$SourceObjectUniqueProperty)"
 
         # Product Name - The display name shown to users
@@ -2313,7 +2313,7 @@ try {
     $helloIDGroups = Invoke-HelloIDRestMethod @getHelloIDGroupsSplatParams
 
     $helloIDGroupsInScope = $null
-    $helloIDGroupsInScope = $helloIDGroups 
+    $helloIDGroupsInScope = @($helloIDGroups | Where-Object { $_.isDeleted -ne $true })
 
     $helloIDGroupsInScope | Add-Member -MemberType NoteProperty -Name SourceAndName -Value $null
     $helloIDGroupsInScope | ForEach-Object {
@@ -3400,7 +3400,7 @@ try {
                             }
                             
                             # Preserve action types that are NOT in the configuration
-                            $actionProperties = @('onRequest', 'onApprove', 'onDeny', 'onReturn', 'onWithdraw')
+                            $actionProperties = @('onRequest', 'onApprove', 'onDeny', 'onReturn', 'onWithdrawn')
                             foreach ($actionProperty in $actionProperties) {
                                 if ($actionProperty -notin $actionsToUpdate.Keys) {
                                     # Keep existing actions for this type as-is
@@ -3441,7 +3441,7 @@ try {
                             $currentProductInHelloID = $fullProductDetailsCache[$existingProduct.Code]
                             
                             if ($null -ne $currentProductInHelloID) {
-                                $actionProperties = @('onRequest', 'onApprove', 'onDeny', 'onReturn', 'onWithdraw')
+                                $actionProperties = @('onRequest', 'onApprove', 'onDeny', 'onReturn', 'onWithdrawn')
                                 foreach ($actionProperty in $actionProperties) {
                                     if (($currentProductInHelloID.$actionProperty | Measure-Object).Count -gt 0) {
                                         $updateBody | Add-Member -MemberType NoteProperty -Name $actionProperty -Value $currentProductInHelloID.$actionProperty -Force
@@ -4192,7 +4192,7 @@ try {
             else {
                 if ($obsoleteProductThresholdExceeded -eq $false) {
                     Write-StatusMessage -Event Warning -Message "DryRun: Would disable [$(($obsoleteProducts | Measure-Object).Count)] HelloID Self service Products"
-                    Write-StatusMessage -Event Warning -Message "DryRun: Would disable [$(($obsoleteProducts | Measure-Object).Count)] HelloID Self service Products"
+                    Write-SummaryMessage -Event Warning -Message "DryRun: Would disable [$(($obsoleteProducts | Measure-Object).Count)] HelloID Self service Products"
                 }
             }
         }
