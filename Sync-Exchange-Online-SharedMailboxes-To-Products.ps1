@@ -1,7 +1,7 @@
 #####################################################
 # HelloID-SA-Sync-EXO-SharedMailboxes-To-Products
 #
-# Version: 3.0.3
+# Version: 3.0.4
 #####################################################
 $VerbosePreference = "SilentlyContinue"
 $informationPreference = "Continue"
@@ -158,7 +158,7 @@ function New-HelloIDProductConfiguration {
         # Source Identifier - Unique identifier for products managed by this sync
         # This is typically the same as the Code to create unique identifiers per source object
         # Uses direct PowerShell syntax with variables and source object properties
-        # Result: "EXOSHRDMBX-12345678-1234-1234-1234-123456789012"
+        # Result: "SHRDMBX-12345678-1234-1234-1234-123456789012"
         SourceIdentifier           = "$ProductIdentifierPrefix-$($SourceObject.$SourceObjectUniqueProperty)"
 
         # Product Code - The unique identifier for each product in HelloID
@@ -169,7 +169,7 @@ function New-HelloIDProductConfiguration {
         # - All characters are automatically converted to UPPERCASE by HelloID
         # - The $ProductIdentifierPrefix is used in action scripts to extract the source object identifier
         # - Action scripts use: [Guid]::New(($product.code.replace("$ProductIdentifierPrefix","")))
-        # Result after processing: "EXOSHRDMBX12345678123412341234123456789012"
+        # Result after processing: "SHRDMBX12345678123412341234123456789012"
         Code                       = "$ProductIdentifierPrefix-$($SourceObject.$SourceObjectUniqueProperty)"
 
         # Product Name - The display name shown to users
