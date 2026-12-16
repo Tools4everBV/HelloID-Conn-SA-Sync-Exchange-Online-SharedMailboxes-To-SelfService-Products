@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com), and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [3.0.4] - 2026-12-08
+
+### Fixed
+
+- **Withdrawn Action Preservation**: Existing `onWithdrawn` actions are now preserved on product updates (the script used the non-existent property `onWithdraw`).
+- **Deleted Groups**: Soft-deleted HelloID groups are ignored, preventing duplicate source/name combinations.
+- **Dry-run Summary**: The dry-run message for disabling obsolete products is now written to the summary instead of repeating the status message.
+- **Documentation**: The product code examples in the script comments now use the actual `SHRDMBX` prefix.
+
 ## [3.0.3] - 2026-11-30
 
 ### Fixed
